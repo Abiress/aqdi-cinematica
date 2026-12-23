@@ -17,6 +17,10 @@ from media.engine import ingest_media_file, verify_media_integrity
 from production.engine import breakdown_script, calculate_production_schedule
 from providers.registry import ModelClass, ModelRegion, get_provider_registry
 from quality.engine import run_quality_audit
+from release.platforms import list_release_platforms, prepare_platform_release
+from research.engine import search_web_and_archives
+from animation.threejs_engine import build_threejs_scene_spec, export_threejs_html
+from animation.offline_renderer import render_offline_animation_mp4
 from skills.engine import get_skill_engine
 from story.engine import generate_fountain_screenplay
 from storyboard.engine import generate_storyboard_panels
@@ -261,3 +265,70 @@ def api_system_status():
         "providers_configured": len(get_provider_registry().list_providers()),
         "projects_count": len(list_projects()),
     }
+
+
+class ResearchSearchRequest(BaseModel):
+    query: str
+    domain: str = "general"
+    allow_network: bool = False
+
+
+@app.post("/api/v1/research/search", dependencies=[Depends(verify_auth)])
+def api_research_search(req: ResearchSearchRequest):
+    return search_web_and_archives(req.query, domain=req.domain, allow_network=req.allow_network)
+
+
+class ThreeJSRequest(BaseModel):
+    scene_id: str = "SC_001"
+    title: str = "Offline 3D Previz"
+    output_html: str | None = None
+
+
+@app.post("/api/v1/offline/threejs", dependencies=[Depends(verify_auth)])
+def api_offline_threejs(req: ThreeJSRequest):
+    spec = build_threejs_scene_spec(scene_id=req.scene_id, title=req.title)
+    html_path = export_threejs_html(spec, Path(req.output_html)) if req.output_html else None
+    return {"scene": spec, "html_path": html_path, "ai_used": False}
+
+
+class OfflineAnimateRequest(BaseModel):
+    title: str
+    subtitle: str = "AQDI CINEMATICA Offline Studio"
+    output_mp4: str = "./.cinematica_runtime/offline_anim.mp4"
+    duration_sec: float = 2.0
+
+
+@app.post("/api/v1/offline/animate", dependencies=[Depends(verify_auth)])
+def api_offline_animate(req: OfflineAnimateRequest):
+    return render_offline_animation_mp4(
+        title=req.title,
+        subtitle=req.subtitle,
+        output_mp4=Path(req.output_mp4),
+        duration_sec=req.duration_sec,
+    )
+
+
+@app.get("/api/v1/release/platforms", dependencies=[Depends(verify_auth)])
+def api_release_platforms():
+    return list_release_platforms()
+
+
+class ReleasePrepareRequest(BaseModel):
+    platform_id: str = "youtube"
+    title: str
+    description: str = ""
+    tags: list[str] = Field(default_factory=list)
+    qc_passed: bool = False
+    human_approved: bool = False
+
+
+@app.post("/api/v1/release/prepare", dependencies=[Depends(verify_auth)])
+def api_release_prepare(req: ReleasePrepareRequest):
+    return prepare_platform_release(
+        platform_id=req.platform_id,
+        title=req.title,
+        description=req.description,
+        tags=req.tags,
+        qc_passed=req.qc_passed,
+        human_approved=req.human_approved,
+    )

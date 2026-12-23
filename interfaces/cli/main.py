@@ -19,6 +19,10 @@ from media.engine import ingest_media_file, verify_media_integrity
 from production.engine import breakdown_script, calculate_production_schedule
 from providers.registry import get_provider_registry
 from quality.engine import run_quality_audit
+from release.platforms import list_release_platforms, prepare_platform_release
+from research.engine import search_web_and_archives
+from animation.threejs_engine import build_threejs_scene_spec, export_threejs_html
+from animation.offline_renderer import render_offline_animation_mp4
 from skills.engine import get_skill_engine
 from story.engine import validate_fountain_screenplay
 from storyboard.engine import generate_storyboard_panels
@@ -40,6 +44,9 @@ media_app = typer.Typer(help="Ingest and verify camera/audio media.")
 timeline_app = typer.Typer(help="Export OpenTimelineIO timelines.")
 quality_app = typer.Typer(help="Technical quality control audits.")
 security_app = typer.Typer(help="Secret scanning and security audits.")
+research_app = typer.Typer(help="Web search and archival research (online + offline fallback).")
+offline_app = typer.Typer(help="100% offline Three.js 3D previz & procedural animation (zero AI).")
+release_app = typer.Typer(help="Multi-platform release connectors (YouTube, Vimeo, OTT, Festivals).")
 
 app.add_typer(projects_app, name="projects")
 app.add_typer(project_app, name="project")
@@ -53,6 +60,9 @@ app.add_typer(media_app, name="media")
 app.add_typer(timeline_app, name="timeline")
 app.add_typer(quality_app, name="quality")
 app.add_typer(security_app, name="security")
+app.add_typer(research_app, name="research")
+app.add_typer(offline_app, name="offline")
+app.add_typer(release_app, name="release")
 
 console = Console()
 
@@ -275,6 +285,64 @@ def security_audit(root: Path = typer.Option(Path("."), "--root")) -> None:
         console.print(json.dumps(findings, indent=2))
         raise typer.Exit(code=1)
     console.print("[green]Security audit passed: 0 secrets or forbidden files detected.[/green]")
+
+
+@research_app.command("search")
+def research_search(
+    query: str = typer.Argument(...),
+    online: bool = typer.Option(False, "--online", help="Query Wikipedia/DuckDuckGo when network is available"),
+) -> None:
+    """Run research / web search with offline dossier fallback."""
+    console.print(json.dumps(search_web_and_archives(query, allow_network=online), indent=2))
+
+
+@offline_app.command("threejs")
+def offline_threejs(
+    scene_id: str = typer.Option("SC_001", "--scene-id"),
+    title: str = typer.Option("Offline 3D Previz", "--title"),
+    output: Path = typer.Option(Path("./out/threejs_previz.html"), "--output"),
+) -> None:
+    """Generate a standalone offline Three.js 3D scene HTML file (no AI required)."""
+    spec = build_threejs_scene_spec(scene_id=scene_id, title=title)
+    path = export_threejs_html(spec, output)
+    console.print(f"[green]Exported offline Three.js 3D scene[/green] -> {path}")
+
+
+@offline_app.command("animate")
+def offline_animate(
+    title: str = typer.Option("AQDI CINEMATICA", "--title"),
+    subtitle: str = typer.Option("Offline Motion Graphics", "--subtitle"),
+    output: Path = typer.Option(Path("./out/offline_anim.mp4"), "--output"),
+    duration: float = typer.Option(2.0, "--duration"),
+) -> None:
+    """Render an offline 2D motion-graphics MP4 + synthesized audio (zero AI required)."""
+    res = render_offline_animation_mp4(title=title, subtitle=subtitle, output_mp4=output, duration_sec=duration)
+    console.print(json.dumps(res, indent=2))
+
+
+@release_app.command("platforms")
+def release_platforms() -> None:
+    """List supported release platforms (YouTube, Vimeo, Reels, TikTok, OTT, FilmFreeway)."""
+    console.print(json.dumps(list_release_platforms(), indent=2))
+
+
+@release_app.command("prepare")
+def release_prepare(
+    platform: str = typer.Option("youtube", "--platform"),
+    title: str = typer.Option(..., "--title"),
+    description: str = typer.Option("", "--description"),
+    qc_passed: bool = typer.Option(False, "--qc-passed"),
+    human_approved: bool = typer.Option(False, "--human-approved"),
+) -> None:
+    """Prepare a platform release manifest (requires QC pass & human approval to publish)."""
+    res = prepare_platform_release(
+        platform_id=platform,
+        title=title,
+        description=description,
+        qc_passed=qc_passed,
+        human_approved=human_approved,
+    )
+    console.print(json.dumps(res, indent=2))
 
 
 if __name__ == "__main__":

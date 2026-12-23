@@ -66,6 +66,7 @@ include = [
     "agents*",
     "skills*",
     "providers*",
+    "research*",
     "creative*",
     "story*",
     "universe*",

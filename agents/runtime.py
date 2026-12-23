@@ -85,6 +85,14 @@ class AgentRuntime:
         inputs = request.inputs
         dept = profile.department
 
+        if profile.number in (3, 19, 26, 91):
+            from research.engine import search_web_and_archives
+            return search_web_and_archives(
+                query=inputs.get("query", request.task),
+                domain=dept,
+                allow_network=bool(inputs.get("allow_network", False)),
+            )
+
         if dept == "Creative development":
             from creative.engine import develop_concept
             return develop_concept(
@@ -110,6 +118,13 @@ class AgentRuntime:
                 name=inputs.get("character_name", "Protagonist"),
                 role=inputs.get("role", "Lead"),
                 arc=inputs.get("arc", request.task),
+            )
+
+        if profile.number in (40, 74, 75):
+            from animation.threejs_engine import build_threejs_scene_spec
+            return build_threejs_scene_spec(
+                scene_id=inputs.get("scene_id", "SC_001"),
+                title=inputs.get("title", request.task),
             )
 
         if dept == "Direction and cinematography":
@@ -144,6 +159,15 @@ class AgentRuntime:
             )
 
         if dept == "Legal, marketing and distribution":
+            if profile.number == 99:
+                from release.platforms import prepare_platform_release
+                return prepare_platform_release(
+                    platform_id=inputs.get("platform", "youtube"),
+                    title=inputs.get("title", "Untitled Film"),
+                    description=inputs.get("description", request.task),
+                    qc_passed=bool(inputs.get("qc_passed", False)),
+                    human_approved=bool(inputs.get("human_approved", False)),
+                )
             if profile.number == 100:
                 return {
                     "qc_checklist": [

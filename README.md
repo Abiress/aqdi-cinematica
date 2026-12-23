@@ -58,6 +58,9 @@ flowchart TB
 - **Local, Indian & World AI Model APIs** ([`providers/registry.py`](providers/registry.py)): Filter by region (`local`, `indian`, `world`), detect local servers, and route tasks with deterministic offline fallback.
 - **Living Film Universe** ([`universe/engine.py`](universe/engine.py)): Persistent knowledge graph with canon locking and scene-level continuity checks.
 - **Real Media & Post-Production** ([`media/`](media/engine.py), [`editing/`](editing/engine.py), [`audio/`](audio/engine.py), [`quality/`](quality/engine.py)): FFmpeg/FFprobe ingestion, SHA-256 integrity verification, OpenTimelineIO (`.otio`) interchange, EBU R128 loudness normalization, and automated QC.
+- **100% Offline 3D & Procedural Animation (Zero AI Required)** ([`animation/threejs_engine.py`](animation/threejs_engine.py), [`animation/offline_renderer.py`](animation/offline_renderer.py)): Standalone Three.js 3D WebGL previz scenes and procedural 2D motion-graphics MP4 + synthesized audio rendering via Pillow, NumPy, and FFmpeg.
+- **Web Search & Research Dossiers** ([`research/engine.py`](research/engine.py)): Historical, scientific, and cultural research via Wikipedia/DuckDuckGo with deterministic offline dossier fallback.
+- **YouTube & Multi-Platform Release** ([`release/platforms.py`](release/platforms.py)): Release manifest & deliverable preparation for YouTube, Vimeo, Instagram Reels, TikTok, OTT/Streaming, and FilmFreeway (human-approval gated).
 - **Security, Consent & Human Approval Gates** ([`core/security.py`](core/security.py), [`casting/engine.py`](casting/engine.py)): Sandboxed path validation, secret scanning, audit logging, and mandatory human approval for publishing, contracts, finances, and biometric likeness.
 
 ---
@@ -92,9 +95,16 @@ cinematica models list --region indian
 cinematica models list --region local
 cinematica models detect
 
-# Generate storyboards, export OpenTimelineIO timeline, and run security audit
+# Generate storyboards, offline Three.js 3D previz, offline MP4 animation, and OTIO timeline
 cinematica storyboard generate --scene-id SC_001 --out-dir ./out/storyboards
+cinematica offline threejs --scene-id SC_001 --output ./out/previz.html
+cinematica offline animate --title "The Last Projectionist" --output ./out/intro.mp4
 cinematica timeline export --title "Rough Cut" --output ./out/rough_cut.otio
+
+# Research & multi-platform release preparation (YouTube, Vimeo, OTT, FilmFreeway)
+cinematica research search "35mm film preservation"
+cinematica release platforms
+cinematica release prepare --platform youtube --title "The Last Projectionist"
 cinematica security audit
 ```
 
