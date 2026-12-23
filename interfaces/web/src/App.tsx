@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import ThreePrevizViewport from "./ThreePrevizViewport";
 
 const WORKSPACE_SECTIONS = [
   "Project Command Centre",
@@ -56,6 +57,28 @@ export default function App() {
   const [status, setStatus] = useState<SystemStatus | null>(null);
   const [projects, setProjects] = useState<ProjectSummary[]>([]);
   const [apiError, setApiError] = useState<string | null>(null);
+  const [crewSummary, setCrewSummary] = useState<string | null>(null);
+
+  const runDemoCrew = async () => {
+    setCrewSummary("Running 7-agent crew pipeline...");
+    try {
+      const resp = await fetch("/api/v1/agents/orchestrate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "The Last Projectionist",
+          premise: "An aging projectionist restores a lost reel before the theatre closes.",
+          genre: "Drama",
+          currency: "INR"
+        })
+      });
+      if (!resp.ok) throw new Error(resp.statusText);
+      const data = await resp.json();
+      setCrewSummary(`Completed ${data.stages_completed} crew stages (Human approval required: ${String(data.requires_human_approval)})`);
+    } catch (e) {
+      setCrewSummary(`Crew run failed: ${String(e)}`);
+    }
+  };
 
   useEffect(() => {
     Promise.all([
@@ -141,10 +164,29 @@ export default function App() {
             </div>
           )}
 
+          {activeSection === "Previsualization" && (
+            <section className="rounded border border-zinc-800 p-4">
+              <ThreePrevizViewport />
+            </section>
+          )}
+
           <section className="rounded border border-zinc-800 p-4">
-            <h3 className="mb-3 text-sm font-semibold uppercase tracking-wider text-zinc-400">
-              Projects
-            </h3>
+            <div className="mb-3 flex items-center justify-between">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-400">
+                Projects
+              </h3>
+              <button
+                onClick={runDemoCrew}
+                className="rounded bg-amber-500 px-3 py-1 text-xs font-semibold text-zinc-950 hover:bg-amber-400"
+              >
+                Run Multi-Agent Crew Pipeline
+              </button>
+            </div>
+            {crewSummary && (
+              <p className="mb-3 rounded border border-zinc-800 bg-zinc-900/60 p-2 text-xs text-amber-300">
+                {crewSummary}
+              </p>
+            )}
             {projects.length === 0 ? (
               <p className="text-sm text-zinc-400">
                 No projects recorded yet. Create one via CLI or POST /api/v1/projects.

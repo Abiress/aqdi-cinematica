@@ -8,6 +8,7 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from agents.orchestrator import CrewOrchestrator
 from agents.runtime import get_agent_registry
 from core.config import get_settings
 from core.models import ProductionFormat, ProjectCreate
@@ -149,6 +150,18 @@ def agents_search(query: str = typer.Argument(...)) -> None:
     items = get_agent_registry().search(query)
     for a in items:
         console.print(f"{a.id} | {a.name} ({a.department}) — {a.description}")
+
+
+@agents_app.command("orchestrate")
+def agents_orchestrate(
+    title: str = typer.Option(..., "--title", "-t"),
+    premise: str = typer.Option(..., "--premise", "-p"),
+    genre: str = typer.Option("Drama", "--genre"),
+    currency: str = typer.Option("INR", "--currency"),
+) -> None:
+    """Run the chained multi-agent filmmaking crew pipeline from idea to release manifest."""
+    res = CrewOrchestrator().run_crew_pipeline(title=title, premise=premise, genre=genre, currency=currency)
+    console.print(json.dumps(res.model_dump(), indent=2))
 
 
 @skills_app.command("list")

@@ -6,6 +6,7 @@ from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
+from agents.orchestrator import CrewOrchestrator
 from agents.runtime import get_agent_registry
 from core.config import get_settings
 from core.models import ProjectCreate
@@ -145,6 +146,25 @@ def api_get_project(project_id: str):
 @app.get("/api/v1/agents", dependencies=[Depends(verify_auth)])
 def api_list_agents(department: str | None = None):
     return get_agent_registry().list_all(department=department)
+
+
+class CrewOrchestrateRequest(BaseModel):
+    title: str
+    premise: str
+    genre: str = "Drama"
+    currency: str = "INR"
+    project_id: str | None = None
+
+
+@app.post("/api/v1/agents/orchestrate", dependencies=[Depends(verify_auth)])
+def api_orchestrate_crew(req: CrewOrchestrateRequest):
+    return CrewOrchestrator().run_crew_pipeline(
+        title=req.title,
+        premise=req.premise,
+        genre=req.genre,
+        currency=req.currency,
+        project_id=req.project_id,
+    )
 
 
 @app.get("/api/v1/skills", dependencies=[Depends(verify_auth)])

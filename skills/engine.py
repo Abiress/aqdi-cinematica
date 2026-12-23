@@ -156,10 +156,19 @@ class SkillEngine:
         return skill
 
     def execute_skill(self, identifier: str, inputs: dict[str, Any] | None = None) -> dict[str, Any]:
-        """Execute a skill's scripts/run.py in-process with sandboxed path validation."""
+        """Execute a skill's computational engine or scripts/run.py with sandboxed path validation."""
         skill = self.get_skill(identifier)
         if not skill:
             raise ValueError(f"Skill '{identifier}' not found")
+
+        payload = inputs or {}
+        from skills.computational import compute_skill_domain_result
+        computed = compute_skill_domain_result(skill.slug, payload)
+        if computed is not None:
+            computed["skill_id"] = skill.id
+            computed["skill_name"] = skill.name
+            return computed
+
         skill_dir = validate_sandbox_path(self.skills_root / skill.path, self.skills_root)
         run_py = skill_dir / "scripts" / "run.py"
         if not run_py.exists():
@@ -170,7 +179,7 @@ class SkillEngine:
             raise RuntimeError(f"Unable to load skill module '{skill.slug}'")
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
-        return module.run(inputs or {})
+        return module.run(payload)
 
 
 @lru_cache(maxsize=1)

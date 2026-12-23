@@ -1,0 +1,38 @@
+name: AQDI CINEMATICA CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-tests-and-security:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install FFmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Run 519+ tests
+        run: pytest tests/ skills/ -q
+      - name: Run security audit
+        run: cinematica security audit
+
+  web-ui-build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: interfaces/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install and build Web UI
+        run: npm ci && npm run build
