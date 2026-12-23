@@ -1,0 +1,26 @@
+---
+id: skill_127
+name: Shot List Generation
+slug: shot-list-generation
+category: Cinematography and camera
+version: 1.0.0
+license: Apache-2.0
+---
+
+# Shot List Generation
+
+## Purpose
+Execute the **Shot List Generation** filmmaking workflow within **Cinematography and camera**.
+
+## Inputs
+- `project_id` (string, optional): Target project identifier.
+- `payload` (object): Domain-specific parameters for Shot List Generation.
+
+## Outputs
+- `status` (string): Execution status (`completed` | `validated` | `blocked`).
+- `skill_id` (string): `skill_127`
+- `result` (object): Structured filmmaking artifact or validation report.
+
+## Safety & Governance
+- Preserve filmmaker creative authority.
+- Never embed secrets or upload private scripts/media without explicit approval.

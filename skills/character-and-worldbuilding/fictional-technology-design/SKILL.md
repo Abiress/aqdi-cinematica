@@ -1,0 +1,26 @@
+---
+id: skill_074
+name: Fictional Technology Design
+slug: fictional-technology-design
+category: Character and worldbuilding
+version: 1.0.0
+license: Apache-2.0
+---
+
+# Fictional Technology Design
+
+## Purpose
+Execute the **Fictional Technology Design** filmmaking workflow within **Character and worldbuilding**.
+
+## Inputs
+- `project_id` (string, optional): Target project identifier.
+- `payload` (object): Domain-specific parameters for Fictional Technology Design.
+
+## Outputs
+- `status` (string): Execution status (`completed` | `validated` | `blocked`).
+- `skill_id` (string): `skill_074`
+- `result` (object): Structured filmmaking artifact or validation report.
+
+## Safety & Governance
+- Preserve filmmaker creative authority.
+- Never embed secrets or upload private scripts/media without explicit approval.

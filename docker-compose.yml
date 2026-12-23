@@ -1,0 +1,13 @@
+services:
+  cinematica-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      - CINEMATICA_ENV=production
+      - CINEMATICA_DEFAULT_CURRENCY=INR
+    volumes:
+      - cinematica_data:/app/.cinematica_runtime
+
+volumes:
+  cinematica_data:

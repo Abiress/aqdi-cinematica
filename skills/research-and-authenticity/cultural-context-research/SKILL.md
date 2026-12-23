@@ -1,0 +1,26 @@
+---
+id: skill_079
+name: Cultural Context Research
+slug: cultural-context-research
+category: Research and authenticity
+version: 1.0.0
+license: Apache-2.0
+---
+
+# Cultural Context Research
+
+## Purpose
+Execute the **Cultural Context Research** filmmaking workflow within **Research and authenticity**.
+
+## Inputs
+- `project_id` (string, optional): Target project identifier.
+- `payload` (object): Domain-specific parameters for Cultural Context Research.
+
+## Outputs
+- `status` (string): Execution status (`completed` | `validated` | `blocked`).
+- `skill_id` (string): `skill_079`
+- `result` (object): Structured filmmaking artifact or validation report.
+
+## Safety & Governance
+- Preserve filmmaker creative authority.
+- Never embed secrets or upload private scripts/media without explicit approval.

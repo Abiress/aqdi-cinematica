@@ -1,0 +1,26 @@
+---
+id: skill_378
+name: Dailies Review
+slug: dailies-review
+category: Film editing and post-production
+version: 1.0.0
+license: Apache-2.0
+---
+
+# Dailies Review
+
+## Purpose
+Execute the **Dailies Review** filmmaking workflow within **Film editing and post-production**.
+
+## Inputs
+- `project_id` (string, optional): Target project identifier.
+- `payload` (object): Domain-specific parameters for Dailies Review.
+
+## Outputs
+- `status` (string): Execution status (`completed` | `validated` | `blocked`).
+- `skill_id` (string): `skill_378`
+- `result` (object): Structured filmmaking artifact or validation report.
+
+## Safety & Governance
+- Preserve filmmaker creative authority.
+- Never embed secrets or upload private scripts/media without explicit approval.

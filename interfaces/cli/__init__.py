@@ -1,0 +1,1 @@
+"""AQDI CINEMATICA CLI Package."""

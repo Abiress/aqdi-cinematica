@@ -1,0 +1,78 @@
+# Secrets & Environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+.venv/
+venv/
+ENV/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+
+# Databases & Runtime State
+*.db
+*.sqlite
+*.sqlite3
+*.log
+logs/
+tmp/
+out/
+.cinematica_runtime/
+
+# Media, Models & Weights (Never upload large weights or unreleased media)
+models/
+weights/
+checkpoints/
+*.ckpt
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.gguf
+*.bin
+footage/
+raw_media/
+unreleased/
+
+# Node / Web UI
+node_modules/
+interfaces/web/dist/
+interfaces/web/.vite/
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
