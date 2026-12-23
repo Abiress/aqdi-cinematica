@@ -39,7 +39,7 @@ def verify_auth(authorization: str | None = Header(default=None)) -> None:
 app = FastAPI(
     title="AQDI CINEMATICA API",
     description="The Open Filmmaking Intelligence & Production Ecosystem — Versioned REST API.",
-    version="1.0.0",
+    version="1.1.0",
 )
 
 app.add_middleware(
@@ -121,7 +121,7 @@ class QualityAuditRequest(BaseModel):
 
 @app.get("/api/v1/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "service": "aqdi-cinematica", "version": "1.0.0"}
+    return {"status": "ok", "service": "aqdi-cinematica", "version": "1.1.0"}
 
 
 @app.get("/api/v1/projects", dependencies=[Depends(verify_auth)])

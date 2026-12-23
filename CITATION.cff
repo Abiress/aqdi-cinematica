@@ -5,7 +5,7 @@ authors:
   - family-names: "Maheshwari"
     given-names: "Abir"
     affiliation: "AQDI — Artificial Quantum Dyson Intelligence"
-version: 1.0.0
+version: 1.1.0
 date-released: 2026-12-23
 license: Apache-2.0
 repository-code: "https://github.com/Abiress/aqdi-cinematica"

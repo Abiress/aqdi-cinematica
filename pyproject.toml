@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aqdi-cinematica"
-version = "1.0.0"
+version = "1.1.0"
 description = "AQDI CINEMATICA — Open-source AI filmmaking intelligence and end-to-end cinema production ecosystem with 100 specialist agents, 500 skills, OpenTimelineIO, FFmpeg, and Local/Indian/World AI model routing. From the First Idea to the Final Release."
 readme = "README.md"
 license = { text = "Apache-2.0" }
