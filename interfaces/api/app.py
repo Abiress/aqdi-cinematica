@@ -15,7 +15,7 @@ from distribution.engine import build_distribution_plan
 from editing.engine import export_otio_file
 from media.engine import ingest_media_file, verify_media_integrity
 from production.engine import breakdown_script, calculate_production_schedule
-from providers.registry import get_provider_registry
+from providers.registry import ModelClass, ModelRegion, get_provider_registry
 from quality.engine import run_quality_audit
 from skills.engine import get_skill_engine
 from story.engine import generate_fountain_screenplay
@@ -154,8 +154,30 @@ def api_install_skill(req: SkillInstallRequest):
 
 
 @app.get("/api/v1/models", dependencies=[Depends(verify_auth)])
-def api_list_models():
-    return get_provider_registry().list_providers()
+def api_list_models(region: str | None = None):
+    return get_provider_registry().list_providers(region=region)
+
+
+@app.get("/api/v1/models/regions", dependencies=[Depends(verify_auth)])
+def api_models_regions():
+    return get_provider_registry().get_regions_summary()
+
+
+class ModelRouteRequest(BaseModel):
+    model_class: ModelClass = ModelClass.LANGUAGE
+    prefer_local: bool = True
+    region: ModelRegion | None = None
+    language: str | None = None
+
+
+@app.post("/api/v1/models/route", dependencies=[Depends(verify_auth)])
+def api_route_model(req: ModelRouteRequest):
+    return get_provider_registry().route_task(
+        model_class=req.model_class,
+        prefer_local=req.prefer_local,
+        region=req.region,
+        language=req.language,
+    )
 
 
 @app.post("/api/v1/models/configure", dependencies=[Depends(verify_auth)])

@@ -169,11 +169,11 @@ def skills_install(skill_id: str = typer.Argument(...)) -> None:
 
 
 @models_app.command("list")
-def models_list() -> None:
-    """List configured AI providers and supported model classes."""
-    for p in get_provider_registry().list_providers():
+def models_list(region: str | None = typer.Option(None, "--region", "-r", help="Filter by local, indian, or world")) -> None:
+    """List configured AI providers and supported model classes (local, indian, world)."""
+    for p in get_provider_registry().list_providers(region=region):
         classes = ", ".join(c.value for c in p.supported_classes)
-        console.print(f"{p.id:12} | {p.kind:6} | available={p.available} | classes=[{classes}]")
+        console.print(f"{p.id:12} | {p.region.value:6} | {p.kind:6} | available={p.available} | classes=[{classes}]")
 
 
 @models_app.command("detect")

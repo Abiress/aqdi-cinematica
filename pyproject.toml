@@ -5,14 +5,29 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "aqdi-cinematica"
 version = "1.0.0"
-description = "AQDI CINEMATICA — The Open Filmmaking Intelligence & Production Ecosystem. From the First Idea to the Final Release."
+description = "AQDI CINEMATICA — Open-source AI filmmaking intelligence and end-to-end cinema production ecosystem with 100 specialist agents, 500 skills, OpenTimelineIO, FFmpeg, and Local/Indian/World AI model routing. From the First Idea to the Final Release."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 authors = [
     { name = "Abir Maheshwari" }
 ]
 requires-python = ">=3.12"
-keywords = ["filmmaking", "cinema", "ai-agents", "production", "screenplay", "opentimelineio", "ffmpeg", "aqdi"]
+keywords = [
+    "filmmaking",
+    "ai-filmmaking",
+    "cinema",
+    "ai-agents",
+    "film-production",
+    "screenwriting",
+    "fountain",
+    "storyboard",
+    "opentimelineio",
+    "ffmpeg",
+    "indian-cinema",
+    "indic-ai",
+    "post-production",
+    "aqdi",
+]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",

@@ -24,6 +24,21 @@ def test_api_endpoints():
     assert idea.status_code == 200
     assert "logline" in idea.json()
 
+    # Local, Indian, and World model APIs
+    regions = client.get("/api/v1/models/regions")
+    assert regions.status_code == 200
+    counts = regions.json()["counts"]
+    assert counts["local"] >= 5
+    assert counts["indian"] >= 4
+    assert counts["world"] >= 8
+
+    indian_models = client.get("/api/v1/models?region=indian").json()
+    assert any(m["id"] == "sarvam" for m in indian_models)
+
+    routed = client.post("/api/v1/models/route", json={"model_class": "language", "region": "indian", "language": "hi"})
+    assert routed.status_code == 200
+    assert routed.json()["available"] is True
+
 
 def test_cli_commands():
     runner = CliRunner()
